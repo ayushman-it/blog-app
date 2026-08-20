@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+</head>
+<body>
+    <h1>Signup User</h1>
+    <hr>
+    <form method="POST">
+        {% csrf_token %}
+        
+        <input type="text" name="username" placeholder="Enter Your USER NAME" required>
+        <input type="email" name="email" placeholder="Enter Your Email" required>
+        <input type="password" name="password" placeholder="Enter Your password" required>
+        <button type="submit">Signup Now</button>
+    </form>
+</body>
+</html>

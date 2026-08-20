@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Admin Panel</h1>
+    <hr>
+    <h1>Add Blog</h1>
+    <form method="post">
+        <!-- Security  -->
+        {% csrf_token %}
+       <div>
+         <label>Enter Your Blog Title</label>
+        <input type="text" name="title" placeholder="Enter Title...">
+       </div>
+       <div>
+         <label>Enter Your Blog Description</label>
+        <textarea name="description" placeholder="Enter Description"></textarea>
+       </div>
+       <button type="submit">Send Blog</button>
+    </form>
+
+    <hr>
+    <h1>All Blogs</h1>
+
+    {% for b in blogs %}
+    <h1>{{b.title}}</h1>
+    <p>{{b.description}}</p>
+    <a href="/delete/{{b.id}}">Delete Blog</a>
+    <a href="/edit/{{b.id}}">Edit Blog</a>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome To My Website</h1>
+    <a  href="/signup/">New user Registartion</a>
+    <hr>
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search Blogs...">
+
+        <button type="submit">Search</button>
+    </form>
+    <hr>
+    <h1>All Blogs</h1>
+  
+        {% for b in blogs %}
+            <h1>{{b.title}}</h1>
+            <p>{{b.description | truncatechars:100}}</p>
+            <a href="/view/{{b.id}}">View Blog</a>
+            <hr>
+        {% endfor %}
+
+</body>
+</html>
+
+<!-- ORM  -->
